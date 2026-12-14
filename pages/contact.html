@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — ChainScope</title>
+<meta name="description" content="Contact ChainScope about plans, team access, data, integrations, research or support.">
+<meta name="theme-color" content="#080d16">
+<link rel="canonical" href="https://YOUR-DOMAIN.example/pages/contact.html">
+<link rel="icon" href="../assets/img/mark.svg">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="header">
+<a class="logo" href="../index.html"><span class="logo-mark">C<span></span></span><span>CHAIN<span class="logo-muted">SCOPE</span></span></a>
+<nav class="nav" id="nav"><a href="../index.html">Platform</a><a href="research.html">Research</a><a href="ai.html">AI Methodology</a><a href="pricing.html">Pricing</a><a href="company.html">Company</a></nav>
+<div class="header-actions"><button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button></div>
+</header>
+<main>
+<section class="page-hero container contact-hero">
+<div class="eyebrow">CONTACT / TALK TO CHAINSCOPE</div>
+<h1>Let’s discuss your <em>requirements.</em></h1>
+<p>Choose what you would like to discuss. The form will show the relevant details and route your request to the right team.</p>
+</section>
+<section class="container content-section contact-layout">
+<div class="form-card contact-form-card">
+<div class="eyebrow">CONTACT REQUEST</div><h2 style="font-size:21px;margin:12px 0">How can we help?</h2>
+<p class="form-note">Select a topic first. Plan pricing is optional unless your question is about a subscription or team access.</p>
+<form id="contactForm">
+<div class="form-grid">
+<div class="field"><label for="name">NAME</label><input id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="email">EMAIL</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+</div>
+<div class="field">
+<label for="topic">WHAT WOULD YOU LIKE TO DISCUSS?</label>
+<select id="topic" name="topic" required>
+<option value="Plans and pricing">Plans and pricing</option>
+<option value="Team access">Team access / multiple seats</option>
+<option value="Enterprise and institutional access">Enterprise / institutional access</option>
+<option value="API and integrations">API and integrations</option>
+<option value="Market data and coverage">Market data and coverage</option>
+<option value="Research and AI methodology">Research and AI methodology</option>
+<option value="Technical support">Technical support</option>
+<option value="Partnerships">Partnerships</option>
+<option value="Other question">Other question</option>
+</select>
+</div>
+<div class="field" id="planField">
+<label for="plan">PLAN OF INTEREST</label>
+<select id="plan" name="plan">
+<option value="Not sure / not applicable" data-monthly="0">Not sure / not applicable</option>
+<option value="Free" data-monthly="0">Free — $0</option>
+<option value="Analyst" data-monthly="200">Analyst — $200 / month</option>
+<option value="Professional" data-monthly="500">Professional — $500 / month</option>
+<option value="Desk" data-monthly="800">Desk — $800 / month</option>
+<option value="Institutional" data-monthly="1500">Institutional — $1,500 / month</option>
+<option value="Enterprise+" data-monthly="1800">Enterprise+ — $1,800 / month</option>
+</select>
+</div>
+<div class="field" id="termField">
+<label for="term">BILLING PERIOD</label>
+<select id="term" name="term">
+<option value="1" data-discount="0">Monthly — no prepaid discount</option>
+<option value="3" data-discount="3">3 months — 3% off</option>
+<option value="6" data-discount="5">6 months — 5% off</option>
+<option value="9" data-discount="12">9 months — 12% off</option>
+<option value="12" data-discount="16">12 months — 16% off</option>
+</select>
+</div>
+<div class="field conditional-field" id="teamField" hidden>
+<label for="teamSize">TEAM SIZE</label>
+<small class="field-hint">Team access: $54 per seat / month. For reference, 5 seats = $270 / month before prepaid discounts.</small>
+<select id="teamSize" name="teamSize">
+<option value="1" data-seats="1" selected>1 person</option>
+<option value="5" data-seats="5">2–5 people (calculated as 5 seats)</option>
+<option value="10" data-seats="10">6–10 people (calculated as 10 seats)</option>
+<option value="25" data-seats="25">11–25 people (calculated as 25 seats)</option>
+<option value="50" data-seats="50">26–50 people (calculated as 50 seats)</option>
+<option value="custom">Custom quantity</option>
+</select>
+<div class="field custom-seat-field" id="customSeatField" hidden>
+<label for="customSeats">NUMBER OF PEOPLE (1–500)</label>
+<input id="customSeats" name="customSeats" type="number" min="1" max="500" step="1" value="1" inputmode="numeric">
+<small class="field-hint">For a custom quantity, the estimate uses the exact number entered. Maximum: 500 seats.</small>
+</div>
+</div>
+<div class="field conditional-field" id="integrationField" hidden>
+<label for="integration">INTEGRATION TYPE</label>
+<select id="integration" name="integration">
+<option value="">Choose integration</option><option>REST API</option><option>Webhooks</option><option>Data export</option><option>Custom integration</option><option>Not sure yet</option>
+</select>
+</div>
+<div class="field conditional-field" id="dataField" hidden>
+<label for="dataNeed">DATA / COVERAGE INTEREST</label>
+<select id="dataNeed" name="dataNeed">
+<option value="">Choose an area</option><option>Asset coverage</option><option>Historical market data</option><option>On-chain metrics</option><option>Derivatives and liquidity</option><option>Data refresh frequency</option><option>Licensing and sources</option>
+</select>
+</div>
+<div class="selection-summary" id="selectionSummary" aria-live="polite">
+<span>ESTIMATED PLAN COST</span><strong id="totalPrice">Not selected</strong><small id="monthlyPrice">Choose a paid plan to calculate an estimate.</small>
+</div>
+<div class="field">
+<label for="message">YOUR QUESTION / DETAILS</label>
+<textarea id="message" name="message" required placeholder="Describe what you need, what you are trying to achieve, or the question you would like us to answer."></textarea>
+</div>
+<label class="consent"><input type="checkbox" id="consent" required><span>I agree that ChainScope may use these details to respond to this enquiry.</span></label>
+<button class="btn btn-primary" type="submit">Send enquiry</button>
+<p class="form-status" id="formStatus" role="status"></p>
+<div class="contact-toast" id="contactToast" role="status" aria-live="polite" aria-atomic="true"><span class="contact-toast-icon" aria-hidden="true">✓</span><span><strong>Request sent</strong><small>Your enquiry has been sent. Please wait for our response.</small></span><button class="contact-toast-close" type="button" aria-label="Dismiss notification">×</button></div>
+</form>
+</div>
+<div class="contact-footnote">
+<p><strong>How email delivery works</strong><br>When the email service is configured, your enquiry is sent to the ChainScope team and you receive a confirmation. Otherwise, your email application opens with the request prepared.</p>
+<p><strong>Pricing note</strong><br>Paid tiers are planned offerings. Prices are estimates for discussion, not an invoice or an active subscription. No payment is taken through this form.</p>
+</div>
+</section>
+</main>
+<footer class="footer"><div class="container footer-bottom"><span>© <span id="year"></span> ChainScope</span><span>Enquiries · Email response</span></div></footer>
+<script src="../assets/js/core.js"></script>
+<script>
+(() => {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+
+  const topic = document.getElementById('topic');
+  const plan = document.getElementById('plan');
+  const term = document.getElementById('term');
+  const teamSize = document.getElementById('teamSize');
+  const customSeats = document.getElementById('customSeats');
+  const customSeatField = document.getElementById('customSeatField');
+
+  const total = document.getElementById('totalPrice');
+  const monthly = document.getElementById('monthlyPrice');
+  const status = document.getElementById('formStatus');
+  const toast = document.getElementById('contactToast');
+
+  const planField = document.getElementById('planField');
+  const termField = document.getElementById('termField');
+  const selectionSummary = document.getElementById('selectionSummary');
+
+  const TEAM_PRICE_PER_SEAT = 54;
+
+  let toastTimer;
+  let isSubmitting = false;
+
+  const fields = {
+    team: document.getElementById('teamField'),
+    integration: document.getElementById('integrationField'),
+    data: document.getElementById('dataField')
+  };
+
+  const money = n =>
+    new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 2
+    }).format(n);
+
+  function showToast(title, message) {
+    if (!toast) return;
+
+    const titleElement = toast.querySelector('strong');
+    const messageElement = toast.querySelector('small');
+
+    if (titleElement) titleElement.textContent = title;
+    if (messageElement) messageElement.textContent = message;
+
+    toast.classList.add('is-visible');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+    }, 6500);
+  }
+
+  if (toast) {
+    const closeButton = toast.querySelector('.contact-toast-close');
+
+    if (closeButton) {
+      closeButton.addEventListener('click', () => {
+        toast.classList.remove('is-visible');
+        clearTimeout(toastTimer);
+      });
+    }
+  }
+
+  function teamTopic() {
+    return /Team access|Enterprise|institutional/i.test(topic.value);
+  }
+
+  function seatCount() {
+    if (!teamTopic()) return 1;
+
+    if (teamSize.value === 'custom') {
+      const n = Number(customSeats.value);
+
+      return Number.isInteger(n) && n >= 1 && n <= 500
+        ? n
+        : 0;
+    }
+
+    return Number(
+      teamSize.selectedOptions[0]?.dataset.seats || 1
+    );
+  }
+
+  function planFieldVisible() {
+    return !planField.hidden;
+  }
+
+  function updateTopicFields() {
+    const value = topic.value;
+    const isTeam = teamTopic();
+
+    fields.team.hidden = !isTeam;
+
+    fields.integration.hidden =
+      !/API and integrations/i.test(value);
+
+    fields.data.hidden =
+      !/Market data/i.test(value);
+
+    const planRelevant =
+      /Plans and pricing|Team access|Enterprise|institutional/i.test(value);
+
+    planField.hidden = !planRelevant;
+    termField.hidden = !planRelevant;
+    selectionSummary.hidden = !planRelevant;
+
+    customSeatField.hidden =
+      !isTeam || teamSize.value !== 'custom';
+
+    updateSummary();
+  }
+
+  function updateSummary() {
+    if (!planFieldVisible()) return;
+
+    const price = Number(
+      plan.selectedOptions[0]?.dataset.monthly || 0
+    );
+
+    const months = Number(term.value);
+
+    const discount = Number(
+      term.selectedOptions[0]?.dataset.discount || 0
+    );
+
+    const seats = seatCount();
+
+    const basePerSeat = teamTopic()
+      ? TEAM_PRICE_PER_SEAT
+      : price;
+
+    if (!seats) {
+      total.textContent = 'Check team size';
+      monthly.textContent =
+        'Enter a whole number between 1 and 500.';
+      return;
+    }
+
+    if (!basePerSeat) {
+      total.textContent =
+        plan.value === 'Free' ? '$0' : 'Not selected';
+
+      monthly.textContent =
+        plan.value === 'Free'
+          ? `Free plan · ${seats} ${seats === 1 ? 'person' : 'people'} · no payment required`
+          : 'Choose a plan to calculate an estimate.';
+
+      return;
+    }
+
+    const effectiveMonthlyPerSeat =
+      basePerSeat * (1 - discount / 100);
+
+    const effectiveMonthly =
+      effectiveMonthlyPerSeat * seats;
+
+    const amount =
+      effectiveMonthly * months;
+
+    total.textContent = money(amount);
+
+    monthly.textContent =
+      `${money(effectiveMonthly)} / month for ${seats} ${seats === 1 ? 'person' : 'people'} · ${money(effectiveMonthlyPerSeat)} per person` +
+      `${teamTopic() ? ' · team rate ($54 per seat)' : ''}` +
+      `${months === 1
+        ? ' · monthly billing'
+        : ` · ${months} months prepaid · ${discount}% discount`}`;
+  }
+
+  topic.addEventListener('change', updateTopicFields);
+
+  plan.addEventListener('change', updateSummary);
+
+  term.addEventListener('change', updateSummary);
+
+  teamSize.addEventListener('change', () => {
+    customSeatField.hidden =
+      !teamTopic() || teamSize.value !== 'custom';
+
+    updateSummary();
+  });
+
+  customSeats.addEventListener('input', updateSummary);
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+
+    if (isSubmitting) return;
+
+    const submitButton =
+      form.querySelector('button[type="submit"]');
+
+    const originalButtonText =
+      submitButton.textContent;
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const seats = seatCount();
+
+    if (!seats) {
+      status.textContent =
+        'Please enter a whole team size from 1 to 500.';
+
+      customSeats.focus();
+
+      return;
+    }
+
+    const months = Number(term.value);
+
+    const discount = Number(
+      term.selectedOptions[0]?.dataset.discount || 0
+    );
+
+    const price = Number(
+      plan.selectedOptions[0]?.dataset.monthly || 0
+    );
+
+    const relevant = planFieldVisible();
+
+    const basePerSeat = teamTopic()
+      ? TEAM_PRICE_PER_SEAT
+      : price;
+
+    const effectiveMonthlyPerSeat =
+      basePerSeat * (1 - discount / 100);
+
+    const effectiveMonthly =
+      effectiveMonthlyPerSeat * seats;
+
+    const totalAmount =
+      effectiveMonthly * months;
+
+    const demoRequest = {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      topic: topic.value,
+
+      plan: relevant ? plan.value : 'Not applicable',
+
+      term: relevant ? months : 0,
+      discount: relevant ? discount : 0,
+
+      baseMonthly: relevant ? basePerSeat : 0,
+
+      effectiveMonthly:
+        relevant ? effectiveMonthly : 0,
+
+      perSeatMonthly:
+        relevant ? effectiveMonthlyPerSeat : 0,
+
+      pricingBasis: teamTopic()
+        ? 'Team access: $54 per seat per month'
+        : 'Selected plan monthly price',
+
+      seats: relevant ? seats : 1,
+
+      total: relevant ? totalAmount : 0,
+
+      teamSize: teamTopic()
+        ? (
+            teamSize.value === 'custom'
+              ? `${seats} people (custom)`
+              : `${seats} people (range maximum)`
+          )
+        : '',
+
+      integration:
+        document.getElementById('integration').value,
+
+      dataNeed:
+        document.getElementById('dataNeed').value,
+
+      message:
+        document.getElementById('message').value.trim()
+    };
+
+    console.log('ChainScope demo enquiry:', demoRequest);
+
+    isSubmitting = true;
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Processing...';
+    }
+
+    status.textContent =
+      'Processing your enquiry...';
+
+    setTimeout(() => {
+      showToast(
+        'Demo request completed',
+        'This is a demonstration form. Your enquiry was not actually sent or saved.'
+      );
+
+      status.textContent =
+        'Demonstration completed. No enquiry was transmitted.';
+
+      form.reset();
+
+      updateTopicFields();
+
+      isSubmitting = false;
+
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
+    }, 900);
+  });
+
+  updateTopicFields();
+})();
+</script>
+</body></html>
